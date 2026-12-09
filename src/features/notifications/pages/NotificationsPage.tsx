@@ -1,0 +1,9 @@
+import { Bell, Check, Trash2 } from "lucide-react";
+import { useNotificationStore } from "../../../stores/notification.store";
+
+export function NotificationsPage() {
+  const { items, markRead, clear } = useNotificationStore((state) => state);
+  return <main className="mx-auto w-full max-w-[1000px] space-y-5"><header className="flex items-start justify-between gap-3"><div><h1 className="text-2xl font-semibold text-foreground">Notifications</h1><p className="mt-1 text-sm text-muted">In-app messages from workflow test runs.</p></div>{items.length > 0 && <button onClick={clear} className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs text-muted hover:text-danger"><Trash2 className="size-4"/>Clear all</button>}</header>
+    {items.length === 0 ? <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center"><Bell className="mx-auto size-6 text-muted"/><p className="mt-3 text-sm text-foreground">No notifications yet</p><p className="mt-1 text-xs text-muted">A workflow can add a message when its Send Notification node runs.</p></div> : <ul className="divide-y divide-border rounded-xl border border-border bg-surface">{items.map((item)=><li key={item.id} className="flex items-start justify-between gap-4 p-4"><div><p className="text-sm font-semibold text-foreground">{item.title}{!item.read&&<span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[9px] text-primary">New</span>}</p><p className="mt-1 text-sm text-muted">{item.message}</p><p className="mt-2 text-[11px] text-muted-foreground">{item.workflowName} · {new Date(item.createdAt).toLocaleString()}</p></div>{!item.read&&<button aria-label="Mark as read" onClick={()=>markRead(item.id)} className="rounded-md p-2 text-muted hover:bg-surface-raised"><Check className="size-4"/></button>}</li>)}</ul>}
+  </main>;
+}
